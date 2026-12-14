@@ -11,6 +11,7 @@ dependencies = [
     "dbt-postgres>=1.11.0",
     "dlt[postgres]>=1.32.0",
     "fastapi>=0.162.2",
+    "geopandas>=1.2.1",
     "pandas>=3.1.0",
     "plotly>=7.1.0",
     "psycopg[binary]>=3.3.9",
@@ -24,6 +25,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "geopandas>=1.2.1",
     "ipykernel>=7.4.0",
     "openpyxl>=3.1.5",
     "statsmodels>=0.15.0",
