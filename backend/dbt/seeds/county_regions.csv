@@ -1,27 +1,27 @@
-county_name,region
-Skåne,Götaland
-Blekinge,Götaland
-Kalmar,Götaland
-Kronoberg,Götaland
-Jönköping,Götaland
-Halland,Götaland
-Västra Götaland,Götaland
-Östergötland,Götaland
-Gotland,Götaland
-Kristianstad,Götaland
-Malmöhus,Götaland
-Göteborg och Bohus,Götaland
-Älvsborg,Götaland
-Skaraborg,Götaland
-Stockholm,Svealand
-Uppsala,Svealand
-Södermanland,Svealand
-Västmanland,Svealand
-Örebro,Svealand
-Värmland,Svealand
-Dalarna,Svealand
-Gävleborg,Norrland
-Västernorrland,Norrland
-Jämtland,Norrland
-Västerbotten,Norrland
-Norrbotten,Norrland
+county_name,region,lat,lon
+Skåne,Götaland,55.95,13.61
+Blekinge,Götaland,56.29,15.19
+Kalmar,Götaland,57.2,16.12
+Kronoberg,Götaland,56.8,14.56
+Jönköping,Götaland,57.52,14.41
+Halland,Götaland,56.96,12.85
+Västra Götaland,Götaland,58.26,12.77
+Östergötland,Götaland,58.37,15.7
+Gotland,Götaland,57.51,18.52
+Kristianstad,Götaland,56.05,14.15
+Malmöhus,Götaland,55.7,13.25
+Göteborg och Bohus,Götaland,58.1,11.95
+Älvsborg,Götaland,57.95,12.6
+Skaraborg,Götaland,58.4,13.85
+Stockholm,Svealand,59.49,18.17
+Uppsala,Svealand,60.07,17.59
+Södermanland,Svealand,59.07,16.68
+Västmanland,Svealand,59.78,16.14
+Örebro,Svealand,59.38,14.95
+Värmland,Svealand,59.87,13.13
+Dalarna,Svealand,60.97,14.38
+Gävleborg,Norrland,61.46,16.3
+Västernorrland,Norrland,63.1,17.26
+Jämtland,Norrland,63.26,14.3
+Västerbotten,Norrland,64.88,17.87
+Norrbotten,Norrland,66.95,20.12

@@ -18,7 +18,10 @@ SELECT
         ELSE 'county'
     END AS geography_type,
 
-    r.region
+    r.region,
+-- approximate centre point of the county (calculated from SCB borders), for the 3D map
+    r.lat,
+    r.lon
 
 FROM unique_counties AS u
 LEFT JOIN {{ ref('county_regions') }} AS r
