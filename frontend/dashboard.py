@@ -128,19 +128,11 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 st.markdown(
-    "<h1 style='text-align:center; margin:0 0 0.5rem 0;'>🌾 Crop Analytics – Jordbruksverket 1965–2025</h1>",
+    "<h1 style='text-align:center; margin:0 0 0.5rem 0;'>🌾 Agrilytics – en utgrävning av jordbruksdata (1965-2025)</h1>",
     unsafe_allow_html=True,
 )
 # --- End of page layout ---
 
-
-
-# first test for title
-#st.title("🌾 Crop Analytics – Jordbruksverket 1965–2025") 
-
-# --- Removig theses 2 lines/table for the design test ---
-# df = load_crops()
-# st.dataframe(df.astype("string").fillna("saknas"))
 
 df = load_crops()
 left, right = st.columns(2, gap="large")
@@ -149,7 +141,7 @@ card_chart = right.container(key="card_chart")
 card_chat = right.container(key="card_chat")
 
 st.markdown("---")
-st.caption(
+st.markdown(
     "📊 **Data Source:** [Jordbruksverket (Swedish Board of Agriculture)](https://jordbruksverket.se) | Crop Analytics DE25"
 )
 
@@ -169,9 +161,9 @@ GROUPS = {
                        "Stråsädesgrödor (exkl. majs) till grönfoder",
                        "Majs till grönfoder", "Andra ettåriga grödor till grönfoder"],
 }
-#with right:
+
 with card_chart:
-    st.subheader("Grödor – utveckling sedan 1965")
+    st.subheader("Svenska grödor genom tiderna")
 
     # --- National level only, no totals ---
     riket = df[(df["Län"] == "Riket") & (~df["Gröda"].isin(TOTALS))]
@@ -181,6 +173,7 @@ with card_chart:
         riket = riket[riket["Gröda"].isin(GROUPS[group])]
 
     view = st.radio("Visa", ["Skörd (ton)", "Index (första år = 100)"], horizontal=True)
+
 
     plot = riket.dropna(subset=["harvest_ton"]).sort_values("År")
     y = "harvest_ton"
@@ -199,14 +192,14 @@ with card_chat:
     icon, title = st.columns([1, 7], vertical_alignment="center")
     icon.image(str(RENE_FILE), width=60)
     title.subheader("Fråga Mullvaden")
-    st.caption("Fråga om svenska grödor 1965–2025 / Ask about Swedish crops 1965–2025")
+    st.markdown("<span style='font-size:1.2rem'>Fråga om datan / Ask about the data</span>",
+    unsafe_allow_html=True,)
 
 
     with st.expander("Visa chatbox", expanded=False):
         messages = st.container(height=260, border=False, autoscroll=True)
         question = st.chat_input("Skriv din fråga… / Type your question…")
-    #messages = st.container(height=260, border=True, autoscroll=True)    # scrolling box for the conversation
-    #question = st.chat_input("Skriv din fråga… / Type your question…")   # inside a column: stays under the box
+
 
     with messages:
         # --- Show the conversation so far ---
@@ -258,37 +251,9 @@ with card_chat:
             st.session_state.chat.append({"role": "assistant", "content": answer, "sql": sql_used})
 
 
-# # --- Other question that we answer ---
-# st.header("De sista 20: Höstsådda grödor tar över från vårsådda")
-
-# TOTALS = ["Spannmål totalt", "Slåttervall, total vallskörd", "Slåttervall, återväxt"]
-
-# area = df[(df["Län"] == "Riket") & (~df["Gröda"].isin(TOTALS))].dropna(subset=["area_ha"])
-# area = area[~((area["Gröda"] == "Rågvete") & (area["År"] >= 2015))]
-
-# # --- It is the average of the 3 years ---
-# start = area[area["År"].between(2002, 2004)].groupby("Gröda")["area_ha"].mean()
-# end = area[area["År"].between(2023, 2025)].groupby("Gröda")["area_ha"].mean()
-
-# # --- and drops crops that don’t exist in both periods (sugar beet and the fodder crops start later) ---
-# # from biggest loss to biggest gain
-# change = (end - start).dropna().round(-1).sort_values().reset_index(name="diff_ha")
-# change["Riktning"] = change["diff_ha"].map(lambda v: "Ökning" if v > 0 else "Minskning")
-
-# fig = px.bar(
-#     change, x="diff_ha", y="Gröda", orientation="h", color="Riktning",
-#     color_discrete_map={"Ökning": "#2a78d6", "Minskning": "#eb6834"},
-#     labels={"diff_ha": "Förändring i areal (hektar)", "Gröda": ""},
-# )
-# fig.update_traces(hovertemplate="%{y}: %{x:+,.0f} ha<extra></extra>")
-# fig.update_layout(legend_title_text="", height=600)
-# st.plotly_chart(fig, width="stretch")
-# st.caption("Genomsnittlig areal 2023–2025 jämfört med 2002–2004, riket.")
-
-#with left:
 with card_map:
     # --- Map: where/what grew? ---
-    st.subheader("Var/vad odlas? – Karta per län")
+    st.subheader("Vad odlas var? – Län för län")
     VIEW = st.radio("Vy", ["Alla län – en gröda", "Ett län – alla grödor"], horizontal=True, label_visibility="collapsed",)
 
     # --- County borders: used by both views ---
@@ -376,8 +341,9 @@ with card_map:
         tooltip={"text": "{Län}\n{label}"},
         ), height=560)
 
-        st.caption(f"{CROP} {YEAR}: {MEASURE.lower()} per län. Samma skala för alla år "
-            "(högsta stapeln = högsta värdet sedan 1965). Högerklicka och dra för att vrida kartan.")
+        st.markdown(f"<span style='font-size:1.2rem'>{CROP} {YEAR}: {MEASURE.lower()} per län. Samma skala för alla år "
+    "(högsta stapeln = högsta värdet sedan 1965). Högerklicka och dra för att vrida kartan.</span>",
+    unsafe_allow_html=True,)
 
     # --- Exact numbers: 3D heights are hard to read precisely ---
         top = (
@@ -461,7 +427,7 @@ with card_map:
                 map_provider=None,
                 tooltip={"text": "{Gröda} ({crop_group})\n{label}"},
                 ),height=560)
-            st.caption(f"{COUNTY} {YEAR}: {MEASURE.lower()} per gröda. Färg = grödgrupp, "
+            st.markdown(f"{COUNTY} {YEAR}: {MEASURE.lower()} per gröda. Färg = grödgrupp, "
                     "högsta stapeln = största grödan i länet.")
 
             # --- Exact numbers ---
