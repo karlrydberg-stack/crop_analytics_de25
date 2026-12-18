@@ -83,8 +83,10 @@ def run_dbt_command(context, command):
 def warehouse_models(context, cleaned_crops):
     """Build the dbt warehouse models."""
 
-    context.log.info("Starting dbt build.")
+    context.log.info("Reloading dbt seeds (full refresh, so new seed columns are picked up).")
+    run_dbt_command(context, ["seed", "--full-refresh"])
 
+    context.log.info("Starting dbt build.")
     run_dbt_command(context, ["build"])
 
     context.log.info("dbt models built successfully.")
