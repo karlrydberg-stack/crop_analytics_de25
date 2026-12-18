@@ -235,9 +235,9 @@ with card_chat:
                         else:
                             answer = f"The language model returned an error ({exc.status_code}). Try again."
                     except UsageLimitExceeded:
-                        answer = "That question needed too many steps. Try asking it more simply."
+                        answer = "Try asking it more simply."
                     except FallbackExceptionGroup:
-                        answer = "The language models are busy right now. Try again in a minute."
+                        answer = "Try again in a minute."
                     except Exception as exc:
                         answer = f"Something went wrong ({exc.__class__.__name__}). Try again in a minute."
                     sql_used = deps.queries
@@ -262,9 +262,9 @@ with card_map:
         data=load_borders(),
         stroked=True,                       # draw the outline
         filled=True,                        # light fill, so Sweden stands out
-        get_fill_color=[245, 243, 235, 255],
-        get_line_color=[60, 60, 60, 255],   # dark grey borders
-        line_width_min_pixels=1,            # always at least 1 pixel, at any zoom
+        get_fill_color=[241, 242, 229, 255],
+        get_line_color=[31, 95, 65, 255],   # dark grey borders
+        line_width_min_pixels=2,            # always at least 1 pixel, at any zoom
     )
 
 
@@ -340,6 +340,7 @@ with card_map:
         map_provider=None,                  # no background
         tooltip={"text": "{Län}\n{label}"},
         ), height=560)
+
 
         st.markdown(f"<span style='font-size:1.2rem'>{CROP} {YEAR}: {MEASURE.lower()} per län. Samma skala för alla år "
     "(högsta stapeln = högsta värdet sedan 1965). Högerklicka och dra för att vrida kartan.</span>",
@@ -427,6 +428,17 @@ with card_map:
                 map_provider=None,
                 tooltip={"text": "{Gröda} ({crop_group})\n{label}"},
                 ),height=560)
+
+            # --- Legend: one coloured square per crop ---
+            legend = " ".join(
+                f"<span style='display:inline-flex; align-items:center; gap:4px; margin:0 14px 4px 0'>"
+                f"<span style='display:inline-block; width:12px; height:12px; border-radius:2px; "
+                f"background:rgb({r},{g},{b})'></span>{crop}</span>"
+                for crop, (r, g, b, _) in zip(county_df["Gröda"], county_df["color"])
+            )
+            st.markdown(f"<div style='font-size:0.95rem'>{legend}</div>", unsafe_allow_html=True)
+
+            
             st.markdown(f"{COUNTY} {YEAR}: {MEASURE.lower()} per gröda. Färg = grödgrupp, "
                     "högsta stapeln = största grödan i länet.")
 
