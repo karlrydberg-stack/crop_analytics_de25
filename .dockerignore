@@ -51,3 +51,14 @@ Thumbs.db
 explorations/
 datamodeling/
 show_structure.sh
+
+# Terraform: infrastructure code, state and secrets (never needed in an image)
+infra/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Raw downloads and archives (not needed at runtime)
+data/scb/
+*.zip

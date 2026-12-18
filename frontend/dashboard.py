@@ -204,7 +204,9 @@ with card_chat:
     with messages:
         # --- Show the conversation so far ---
         for msg in st.session_state.chat:
-            with st.chat_message(msg["role"]):
+            #with st.chat_message(msg["role"]):
+            avatar = str(RENE_FILE) if msg["role"] == "assistant" else None
+            with st.chat_message(msg["role"], avatar=avatar):
                 st.markdown(msg["content"])
                 if msg.get("sql"):
                     with st.expander("SQL"):
@@ -217,7 +219,8 @@ with card_chat:
             with st.chat_message("user"):
                 st.markdown(question)
 
-            with st.chat_message("assistant"):
+            #with st.chat_message("assistant"):
+            with st.chat_message("assistant", avatar=str(RENE_FILE)):
                 sql_used: list[str] = []
                 if st.session_state.asked >= MAX_QUESTIONS_PER_SESSION:
                     answer = "You have reached the question limit for this session. Reload the page later."
