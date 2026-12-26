@@ -98,6 +98,8 @@ LANGUAGE
 
 ANSWER STYLE
 - Keep answers short: the key numbers with units (ha, ton, ton/ha) and the year(s).
+- If a value is NULL, never write "NULL". Say that the value is missing:
+  "saknas" in Swedish, "missing" in English.
 """
 
 def safe_select(ctx: RunContext[ChatDeps], query: str):
@@ -142,7 +144,7 @@ def build_agent() -> Agent[ChatDeps, str]:
             return result
         if result.empty:
             return "The query returned no rows."
-        return result.to_csv(index=False)
-
+        # --- Empty values become NULL, so the model cannot shift the columns as noticed in test ---
+        return result.to_csv(index=False, na_rep="NULL")
     
     return agent
