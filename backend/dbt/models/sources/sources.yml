@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: cleaned_data
+    schema: cleaned
+
+    tables:
+      - name: crops

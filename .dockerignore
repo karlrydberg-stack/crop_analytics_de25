@@ -1,0 +1,64 @@
+# Git metadata
+.git/
+.gitignore
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.python_history
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dagster local state
+.dagster/
+dagster_home/
+.tmp_dagster_home*/
+
+# dlt local state
+.dlt/
+
+# dbt generated files
+**/target/
+**/dbt_packages/
+**/logs/
+
+# Logs
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Development-only material
+explorations/
+datamodeling/
+show_structure.sh
+
+# Terraform: infrastructure code, state and secrets (never needed in an image)
+infra/
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Raw downloads and archives (not needed at runtime)
+data/scb/
+*.zip
